@@ -42,3 +42,14 @@ jobs:
           cd psxrecomp
           python3 tools/title.py --project-root "$PWD/../re2_project" --disc "$CUE_FILE" add
           ls -la "$PWD/../re2_project"
+
+      - name: Inspect Generated Project Structure
+        run: |
+          find re2_project -maxdepth 3 -ls
+
+      - name: Upload Generated RE2 C Files
+        uses: actions/upload-artifact@v4
+        with:
+          name: re2-generated-c
+          path: re2_project/
+          retention-days: 3
