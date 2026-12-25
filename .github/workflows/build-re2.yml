@@ -6,7 +6,7 @@ on:
     branches: [ "main" ]
 
 jobs:
-  inspect-title:
+  generate-re2:
     runs-on: ubuntu-latest
 
     steps:
@@ -18,10 +18,27 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Check tools/title.py options
+      - name: Install mediafire-dl
+        run: pip install git+https://github.com/Juvenal-Yescas/mediafire-dl
+
+      - name: Download RE2 Disc 1 from MediaFire
+        env:
+          TRACK1_URL: ${{ secrets.RE2_TRACK1_URL }}
+          TRACK2_URL: ${{ secrets.RE2_TRACK2_URL }}
+          CUE_URL: ${{ secrets.RE2_CUE_URL }}
+        run: |
+          mkdir -p build_assets
+          cd build_assets
+          mediafire-dl "$TRACK1_URL"
+          mediafire-dl "$TRACK2_URL"
+          mediafire-dl "$CUE_URL"
+          ls -lh
+
+      - name: Clone psxrecomp & Add RE2 Project
         run: |
           git clone --depth 1 https://github.com/RetroPortingToolKit/psxrecomp.git psxrecomp
+          CUE_FILE=$(find "$PWD/build_assets" -name "*.cue" | head -n 1)
+          echo "Using CUE: $CUE_FILE"
           cd psxrecomp
-          python3 tools/title.py --help || true
-          echo "=== ADD ==="
-          python3 tools/title.py add --help || true
+          python3 tools/title.py --project-root "$PWD/../re2_project" --disc "$CUE_FILE" add
+          ls -la "$PWD/../re2_project"
