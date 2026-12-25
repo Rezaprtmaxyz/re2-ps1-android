@@ -9,6 +9,8 @@ file(GLOB_RECURSE PSX_RUNTIME_SOURCES CONFIGURE_DEPENDS
     "${CMAKE_CURRENT_SOURCE_DIR}/psxrecomp/runtime/src/*.c"
 )
 
+list(FILTER PSX_RUNTIME_SOURCES EXCLUDE REGEX ".*(host_|_sdl|sdl_).*\\.c$")
+
 file(GLOB_RECURSE PSX_RUNTIME_HEADERS CONFIGURE_DEPENDS
     "${CMAKE_CURRENT_SOURCE_DIR}/psxrecomp/*/psx_runtime.h"
     "${CMAKE_CURRENT_SOURCE_DIR}/psxrecomp/psx_runtime.h"
