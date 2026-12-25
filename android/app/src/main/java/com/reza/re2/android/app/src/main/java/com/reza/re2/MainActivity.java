@@ -10,6 +10,10 @@ import android.widget.FrameLayout;
 
 public class MainActivity extends Activity {
 
+    static {
+        System.loadLibrary("re2native");
+    }
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
