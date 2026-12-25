@@ -6,22 +6,17 @@ on:
     branches: [ "main" ]
 
 jobs:
-  inspect-cli:
+  read-docs:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-
-      - name: Clone psxrecomp & check CLI
+      - name: Read RE2 & Project Setup Docs
         run: |
           git clone --depth 1 https://github.com/RetroPortingToolKit/psxrecomp.git psxrecomp
-          cd psxrecomp
-          python3 psxrecomp_cli.py --help || true
-          echo "=== DOCS ==="
-          ls -la docs/
+          echo "=== GAME_PROJECT_SETUP.md ==="
+          cat psxrecomp/docs/GAME_PROJECT_SETUP.md
+          echo "=== RESIDENT_PREPARATION.md ==="
+          cat psxrecomp/docs/RESIDENT_PREPARATION.md
