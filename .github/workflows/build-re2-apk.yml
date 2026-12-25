@@ -59,6 +59,17 @@ jobs:
           cp -r psxrecomp/* android/app/src/main/cpp/psxrecomp/
           rm -rf re2_c_src psxrecomp
 
+      - name: Patch missing PSX_LOAD_PC_SKIP
+        run: |
+          HEADER=$(find android/app/src/main/cpp/generated -name "SLUS_007.48_decls.h" | head -n 1)
+          if [ -z "$HEADER" ]; then
+            echo "File SLUS_007.48_decls.h tidak ditemukan!"
+            exit 1
+          fi
+          echo "Patching: $HEADER"
+          sed -i '1i #ifndef PSX_LOAD_PC_SKIP\n#define PSX_LOAD_PC_SKIP 0\n#endif' "$HEADER"
+          head -n 5 "$HEADER"
+
       - name: Build Debug APK
         working-directory: android
         run: |
