@@ -56,6 +56,7 @@ jobs:
           mkdir -p android/app/src/main/cpp/generated
           mkdir -p android/app/src/main/cpp/psxrecomp
           cp -r re2_c_src/* android/app/src/main/cpp/generated/
+          rm -rf android/app/src/main/cpp/generated/psxrecomp
           cp -r psxrecomp/* android/app/src/main/cpp/psxrecomp/
           rm -rf re2_c_src psxrecomp
 
