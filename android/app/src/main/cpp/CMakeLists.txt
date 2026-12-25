@@ -5,6 +5,18 @@ file(GLOB_RECURSE RE2_GENERATED_SOURCES CONFIGURE_DEPENDS
     "${CMAKE_CURRENT_SOURCE_DIR}/generated/*.c"
 )
 
+file(GLOB_RECURSE PSX_RUNTIME_HEADERS CONFIGURE_DEPENDS
+    "${CMAKE_CURRENT_SOURCE_DIR}/psxrecomp/*/psx_runtime.h"
+    "${CMAKE_CURRENT_SOURCE_DIR}/psxrecomp/psx_runtime.h"
+)
+
+set(PSX_INCLUDE_DIRS "")
+foreach(_header ${PSX_RUNTIME_HEADERS})
+    get_filename_component(_dir "${_header}" DIRECTORY)
+    list(APPEND PSX_INCLUDE_DIRS "${_dir}")
+endforeach()
+list(REMOVE_DUPLICATES PSX_INCLUDE_DIRS)
+
 add_library(re2native SHARED
     native-lib.cpp
     ${RE2_GENERATED_SOURCES}
@@ -13,6 +25,8 @@ add_library(re2native SHARED
 target_include_directories(re2native PRIVATE
     "${CMAKE_CURRENT_SOURCE_DIR}"
     "${CMAKE_CURRENT_SOURCE_DIR}/generated"
+    "${CMAKE_CURRENT_SOURCE_DIR}/psxrecomp"
+    ${PSX_INCLUDE_DIRS}
 )
 
 target_compile_options(re2native PRIVATE -O1 -Wno-everything)
