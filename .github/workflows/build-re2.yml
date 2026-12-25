@@ -1,0 +1,32 @@
+name: Build RE2 PS1 Android
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  test-download:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install mediafire-dl
+        run: pip install git+https://github.com/Juvenal-Yescas/mediafire-dl
+
+      - name: Download RE2 Disc 1 from MediaFire
+        env:
+          TRACK1_URL: ${{ secrets.RE2_TRACK1_URL }}
+          TRACK2_URL: ${{ secrets.RE2_TRACK2_URL }}
+          CUE_URL: ${{ secrets.RE2_CUE_URL }}
+        run: |
+          mkdir -p build_assets
+          cd build_assets
+          mediafire-dl "$TRACK1_URL"
+          mediafire-dl "$TRACK2_URL"
+          mediafire-dl "$CUE_URL"
+          ls -lh
